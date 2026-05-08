@@ -1,0 +1,29 @@
+{
+  "overview": "TeamWorks is a privacy-first, seven-app workspace suite — Tasks, Documents, Sheets, Presentations, Calendar, Chat, and Notes — with all data stored on the Internet Computer blockchain. Designed for small teams who want data sovereignty, passwordless login, and seamless collaboration across every core workflow.",
+  "features": [
+    "Kanban Tasks with subtasks, drag-drop, filters, sort, and keyboard shortcuts",
+    "Rich text Documents with comments, version history, and file attachments",
+    "Spreadsheet Sheets with formula engine (SUM, AVG, MIN, MAX, COUNT) and autosave",
+    "Presentations with slide editor, formatting toolbar, presenter mode, and notes",
+    "Calendar with month/week/day views, recurring events, and email reminders",
+    "Chat with channels, threads, reactions, and file attachments",
+    "Notes with pin, categories, tags, markdown preview, and archive",
+    "Role-based access control (Owner, Admin, Member, Viewer) with per-project roles",
+    "Project context wiring — sidebar, breadcrumbs, and creation scoped to active project",
+    "Internet Identity authentication — passwordless, no passwords stored"
+  ],
+  "category": "productivity",
+  "tags": [
+    "productivity",
+    "workspace",
+    "collaboration",
+    "team",
+    "tasks",
+    "documents",
+    "calendar",
+    "chat",
+    "notes",
+    "icp"
+  ],
+  "last_updated": "2026-04-09T16:05:32.179Z"
+}

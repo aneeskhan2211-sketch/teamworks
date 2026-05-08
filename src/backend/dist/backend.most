@@ -1,0 +1,198 @@
+// Version: 1.0.0
+type Attachment__582603491 = Attachment__831262237;
+type Attachment__831262237 =
+  {
+    filename : Text;
+    hash : Text;
+    id : Text;
+    mimeType : Text;
+    size : Nat;
+    uploadedAt : Int
+  };
+type AuditLog__6242273 =
+  {
+    action : Text;
+    actorId : Text;
+    actorName : Text;
+    details : Text;
+    id : Text;
+    resourceId : Text;
+    resourceTitle : Text;
+    resourceType : Text;
+    timestamp : Int
+  };
+type CalendarEvent__740917318 =
+  {
+    allDay : Bool;
+    color : Text;
+    creatorUserId : Text;
+    date : Text;
+    description : Text;
+    endDate : ?Text;
+    endTime : Text;
+    id : Text;
+    projectId : Text;
+    recurring : Text;
+    reminder : Text;
+    startTime : Text;
+    title : Text
+  };
+type Channel__349342183 = {description : Text; id : Text; name : Text};
+type ChatMessageReaction__348171395 =
+  {emoji : Text; id : Text; messageId : Text; users : [Text]};
+type ChatMessage__1037536196 =
+  {
+    attachment : ?Attachment__582603491;
+    authorName : Text;
+    channelId : Text;
+    content : Text;
+    edited : Bool;
+    id : Text;
+    timestamp : Text
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type DocumentComment__305805669 =
+  {author : Text; docId : Text; id : Text; text : Text; timestamp : Text};
+type DocumentVersion__241763798 =
+  {
+    content : Text;
+    docId : Text;
+    id : Text;
+    timestamp : Text;
+    title : Text;
+    wordCount : Nat
+  };
+type Document__636554508 =
+  {
+    attachments : [Attachment__582603491];
+    authorName : Text;
+    content : Text;
+    id : Text;
+    projectId : Text;
+    title : Text;
+    updatedAt : Text
+  };
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Invite__393905045 =
+  {
+    createdAt : Int;
+    expiresAt : Int;
+    id : Text;
+    invitedBy : Text;
+    invitedEmail : Text;
+    role : TeamRole__510570465;
+    token : Text;
+    used : Bool
+  };
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Note__74666102 =
+  {
+    archived : Bool;
+    category : Text;
+    content : Text;
+    id : Text;
+    pinned : Bool;
+    projectId : Text;
+    tags : [Text];
+    title : Text;
+    updatedAt : Text
+  };
+type Presentation__177111521 =
+  {
+    id : Text;
+    projectId : Text;
+    slides : [Slide__614791617];
+    title : Text;
+    updatedAt : Text
+  };
+type ProjectRole__306454094 =
+  {projectId : Text; role : TeamRole__510570465; userId : Text};
+type Project__762223144 =
+  {
+    color : Text;
+    description : Text;
+    dueDate : Text;
+    id : Text;
+    name : Text;
+    progress : Nat
+  };
+type Sheet__170314693 =
+  {
+    id : Text;
+    projectId : Text;
+    rows : [[Text]];
+    title : Text;
+    updatedAt : Text
+  };
+type Slide__614791617 = {body : Text; id : Text; title : Text};
+type Subtask__977078767 = {done : Bool; id : Text; title : Text};
+type Task__972485619 =
+  {
+    assignee : Text;
+    boardId : Text;
+    description : Text;
+    dueDate : Text;
+    id : Text;
+    labels : [Text];
+    priority : Text;
+    projectId : Text;
+    status : Text;
+    subtasks : [Subtask__977078767];
+    title : Text
+  };
+type TeamRole__510570465 = {#admin; #member; #owner; #viewer};
+type ThreadReply__668884916 =
+  {
+    authorName : Text;
+    content : Text;
+    id : Text;
+    messageId : Text;
+    timestamp : Text
+  };
+type User__831686142 =
+  {
+    createdAt : Int;
+    displayName : Text;
+    email : Text;
+    id : Text;
+    workspaceRole : TeamRole__510570465
+  };
+actor {
+  stable MAX_AUDIT_ENTRIES : Nat;
+  stable MAX_BODY_CHARS : Nat;
+  stable RATE_LIMIT_MAX : Nat;
+  stable RATE_LIMIT_WINDOW_NS : Int;
+  stable var auditLogs : [(Text, AuditLog__6242273)];
+  stable var calendarEvents : [(Text, CalendarEvent__740917318)];
+  stable var channels : [(Text, Channel__349342183)];
+  stable var chatMessages : [(Text, ChatMessage__1037536196)];
+  stable var chatReactions : [(Text, ChatMessageReaction__348171395)];
+  stable var docComments : [(Text, DocumentComment__305805669)];
+  stable var docVersions : [(Text, DocumentVersion__241763798)];
+  stable var documents : [(Text, Document__636554508)];
+  stable var invites : [(Text, Invite__393905045)];
+  stable var notes : [(Text, Note__74666102)];
+  stable var presentations : [(Text, Presentation__177111521)];
+  stable var projectRoles : [(Text, ProjectRole__306454094)];
+  stable var projects : [(Text, Project__762223144)];
+  stable rateLimitMap :
+    {
+      var root : Node__46230540<Principal, (Nat, Int)>;
+      var size : Nat__490723111
+    };
+  stable reminderSentLog :
+    {var root : Node__46230540<Text, Bool>; var size : Nat__490723111};
+  stable var sheets : [(Text, Sheet__170314693)];
+  stable var tasks : [(Text, Task__972485619)];
+  stable var threadReplies : [(Text, ThreadReply__668884916)];
+  stable var users : [(Text, User__831686142)];
+  stable var workspaceInitialized : Bool;
+  stable var workspaceName : Text;
+  stable var workspaceSettings : {taskSortBy : Text}
+};

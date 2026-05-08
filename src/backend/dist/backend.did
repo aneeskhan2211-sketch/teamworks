@@ -1,0 +1,310 @@
+type User = 
+ record {
+   createdAt: int;
+   displayName: text;
+   email: text;
+   id: text;
+   workspaceRole: TeamRole;
+ };
+type ThreadReply = 
+ record {
+   authorName: text;
+   content: text;
+   id: text;
+   messageId: text;
+   timestamp: text;
+ };
+type TeamRole = 
+ variant {
+   admin;
+   member;
+   owner;
+   viewer;
+ };
+type Task = 
+ record {
+   assignee: text;
+   boardId: text;
+   description: text;
+   dueDate: text;
+   id: text;
+   labels: vec text;
+   priority: text;
+   projectId: text;
+   status: text;
+   subtasks: vec Subtask;
+   title: text;
+ };
+type Subtask = 
+ record {
+   done: bool;
+   id: text;
+   title: text;
+ };
+type Slide = 
+ record {
+   body: text;
+   id: text;
+   title: text;
+ };
+type Sheet = 
+ record {
+   id: text;
+   projectId: text;
+   rows: vec vec text;
+   title: text;
+   updatedAt: text;
+ };
+type Project = 
+ record {
+   color: text;
+   description: text;
+   dueDate: text;
+   id: text;
+   name: text;
+   progress: nat;
+ };
+type Presentation = 
+ record {
+   id: text;
+   projectId: text;
+   slides: vec Slide;
+   title: text;
+   updatedAt: text;
+ };
+type Note = 
+ record {
+   archived: bool;
+   category: text;
+   content: text;
+   id: text;
+   pinned: bool;
+   projectId: text;
+   tags: vec text;
+   title: text;
+   updatedAt: text;
+ };
+type DocumentVersion = 
+ record {
+   content: text;
+   docId: text;
+   id: text;
+   timestamp: text;
+   title: text;
+   wordCount: nat;
+ };
+type DocumentComment = 
+ record {
+   author: text;
+   docId: text;
+   id: text;
+   "text": text;
+   timestamp: text;
+ };
+type Document = 
+ record {
+   attachments: vec Attachment;
+   authorName: text;
+   content: text;
+   id: text;
+   projectId: text;
+   title: text;
+   updatedAt: text;
+ };
+type ChatMessageReaction = 
+ record {
+   emoji: text;
+   id: text;
+   messageId: text;
+   users: vec text;
+ };
+type ChatMessage = 
+ record {
+   attachment: opt Attachment;
+   authorName: text;
+   channelId: text;
+   content: text;
+   edited: bool;
+   id: text;
+   timestamp: text;
+ };
+type Channel = 
+ record {
+   description: text;
+   id: text;
+   name: text;
+ };
+type CalendarEvent = 
+ record {
+   allDay: bool;
+   color: text;
+   creatorUserId: text;
+   date: text;
+   description: text;
+   endDate: opt text;
+   endTime: text;
+   id: text;
+   projectId: text;
+   recurring: text;
+   reminder: text;
+   startTime: text;
+   title: text;
+ };
+type AuditLog = 
+ record {
+   action: text;
+   actorId: text;
+   actorName: text;
+   details: text;
+   id: text;
+   resourceId: text;
+   resourceTitle: text;
+   resourceType: text;
+   timestamp: int;
+ };
+type Attachment = 
+ record {
+   filename: text;
+   hash: text;
+   id: text;
+   mimeType: text;
+   size: nat;
+   uploadedAt: int;
+ };
+service : {
+  addDocComment: (docId: text, author: text, "text": text) ->
+   (variant {
+      err: text;
+      ok: DocumentComment;
+    });
+  addDocumentAttachment: (docId: text, attachment: Attachment) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  addReaction: (messageId: text, emoji: text) -> (variant {
+                                                    err: text;
+                                                    ok;
+                                                  });
+  addThreadReply: (messageId: text, content: text, authorName: text) ->
+   (variant {
+      err: text;
+      ok: ThreadReply;
+    });
+  calculateProjectProgress: (projectId: text) -> (nat) query;
+  createCalendarEvent: (e: CalendarEvent) -> ();
+  createChannel: (c: Channel) -> ();
+  createDocument: (d: Document) -> ();
+  createInvite: (email: text, invitedByName: text) ->
+   (record {
+      expiresAt: int;
+      token: text;
+    });
+  createNote: (n: Note) -> ();
+  createPresentation: (p: Presentation) -> ();
+  createProject: (p: Project) -> ();
+  createSheet: (s: Sheet) -> ();
+  createTask: (t: Task) -> ();
+  deleteCalendarEvent: (id: text) -> ();
+  deleteChannel: (id: text) -> ();
+  deleteChatMessage: (id: text) -> ();
+  deleteDocComment: (commentId: text) -> (variant {
+                                            err: text;
+                                            ok;
+                                          });
+  deleteDocument: (id: text) -> ();
+  deleteNote: (id: text) -> ();
+  deletePresentation: (id: text) -> ();
+  deleteProject: (id: text) -> ();
+  deleteSheet: (id: text) -> ();
+  deleteTask: (id: text) -> ();
+  deleteThreadReply: (replyId: text) -> (variant {
+                                           err: text;
+                                           ok;
+                                         });
+  getAuditLog: (limit: nat, offset: nat) -> (vec AuditLog);
+  getCalendarEvents: () -> (vec CalendarEvent) query;
+  getChannels: () -> (vec Channel) query;
+  getChatMessages: () -> (vec ChatMessage) query;
+  getDocComments: (docId: text) -> (vec DocumentComment) query;
+  getDocVersions: (docId: text) -> (vec DocumentVersion) query;
+  getDocuments: () -> (vec Document) query;
+  getNotes: () -> (vec Note) query;
+  getPresentations: () -> (vec Presentation) query;
+  getProjectRoles: (projectId: text) ->
+   (vec record {
+          role: text;
+          userId: text;
+        }) query;
+  getProjects: () -> (vec Project) query;
+  getReactions: (messageId: text) -> (vec ChatMessageReaction) query;
+  getSheets: () -> (vec Sheet) query;
+  getTasks: () -> (vec Task) query;
+  getThreadReplies: (messageId: text) -> (vec ThreadReply) query;
+  getWorkspaceMembers: () -> (vec User) query;
+  getWorkspaceName: () -> (text) query;
+  getWorkspaceSettings: () -> (record {taskSortBy: text;}) query;
+  initializeWorkspace: (name: text) -> ();
+  isWorkspaceInitialized: () -> (bool) query;
+  joinWorkspace: (token: text, displayName: text, email: text) ->
+   (record {
+      ok: bool;
+      role: text;
+      userId: text;
+    });
+  registerWorkspaceOwner: (displayName: text, email: text) ->
+   (record {userId: text;});
+  removeDocumentAttachment: (docId: text, attachmentId: text) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  removeReaction: (messageId: text, emoji: text) -> (variant {
+                                                       err: text;
+                                                       ok;
+                                                     });
+  restoreDocVersion: (versionId: text) ->
+   (variant {
+      err: text;
+      ok: DocumentVersion;
+    }) query;
+  saveDocVersion: (docId: text, content: text, title: text, wordCount:
+   nat) -> (variant {
+              err: text;
+              ok: DocumentVersion;
+            });
+  searchWorkspace: (searchTerm: text) ->
+   (record {
+      chatMessages: vec ChatMessage;
+      documents: vec Document;
+      events: vec CalendarEvent;
+      notes: vec Note;
+      presentations: vec Presentation;
+      tasks: vec Task;
+    });
+  sendChatMessage: (m: ChatMessage) -> ();
+  setChatMessageAttachment: (messageId: text, attachment: Attachment) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  setProjectRole: (projectId: text, userId: text, role: text) -> ();
+  setUserWorkspaceRole: (userId: text, role: text) -> ();
+  setWorkspaceName: (name: text) -> ();
+  updateCalendarEvent: (e: CalendarEvent) -> ();
+  updateChatMessage: (m: ChatMessage) -> ();
+  updateDocument: (d: Document) -> ();
+  updateNote: (n: Note) -> ();
+  updatePresentation: (p: Presentation) -> ();
+  updateProject: (p: Project) -> ();
+  updateSheet: (s: Sheet) -> ();
+  updateTask: (t: Task) -> ();
+  updateWorkspaceSettings: (sortBy: text) -> ();
+  validateInviteToken: (token: text) ->
+   (record {
+      email: text;
+      expiresAt: int;
+      ok: bool;
+      role: text;
+    });
+}
